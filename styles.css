@@ -7,11 +7,6 @@
 }
 
 :root {
-  /* --logo-color: #111111;
-  --heading-color: ##2f2f2f;
-  --remaining-todos-heading-color: #4a4a4a; */
-  /* --quote-color: #9b9b9b; */
-  /* --button-bg: #4b4b4b; */
   --bg-main: #ffffff;
   --bg-card: #ffffff;
   --text-main: #4a4a4a;
@@ -45,7 +40,6 @@ body {
 }
 
 .header-section {
-  /* margin-inline: 80px; */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -78,8 +72,6 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 90vh;
-  /* flex-direction: column; */
-  /* border: 2px solid blue; */
 }
 
 .heading {
@@ -92,8 +84,6 @@ body {
   display: flex;
   justify-content: space-between;
   padding: 14px;
-  /* border: 1px solid #dcdcdc;
-  border-color: #cfcfcf; */
   border: 1px solid var(--border-color);
   border-radius: 14px;
 }
@@ -109,7 +99,6 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  /* border: 2px solid cyan; */
 }
 
 .input-section input {
@@ -117,7 +106,6 @@ body {
   padding: 8px;
   color: var(--input-placeholder);
   border: none;
-  /* border-bottom: 1px solid #ccc; */
   border-bottom: 1px solid var(--border-bottom);
   outline: none;
   background: transparent;
@@ -158,10 +146,6 @@ body {
   cursor: pointer;
 }
 
-/* #task-checkbox {
-  color: red;
-} */
-
 input[type="checkbox"] {
   width: 18px;
   height: 18px;
@@ -190,13 +174,12 @@ input[type="checkbox"] {
 }
 
 .task-completed {
-  /* color: #a0a0a0; */
   color: var(--task-completed-text);
   text-decoration: line-through;
 }
 .congrats-msg {
-  color: #2e7d32; /* Success Green */
-  background-color: #e8f5e9; /* Light Green Background */
+  color: #2e7d32;
+  background-color: #e8f5e9;
   padding: 4px 8px;
   border-radius: 12px;
   font-size: 0.95em;
