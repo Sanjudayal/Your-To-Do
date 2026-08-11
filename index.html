@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+    </style>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <title>To Do App</title>
+  </head>
+  <body>
+    <div class="app-container">
+      <section class="header-section">
+        <h3 class="logo">Your To Do</h3>
+        <button class="theme-toggle" aria-label="Toggle theme">
+         <i class="fa-regular fa-moon"></i>
+        </button>
+      </section>
+      <section class="main-container">
+        <section class="todo-card">
+          <section class="title-section">
+            <h2 class="heading">Your To Do</h2>
+          </section>
+          <section class="input-section">
+            <input type="text" placeholder="Add new task" id="input-task"/>
+            <button id="add-task-btn">&#43</button>
+          </section>
+          <section class="todo-list">
+            <ul class="task-list">
+              <!-- <li class="task">
+                <div class="left">
+                  <input type="checkbox" id="task-checkbox" />
+                  <p class="task-completed">this is an example of task #1</p>
+                </div>
+                <button id="delete-btn">&times</button>
+              </li> -->
+          
+             
+            </ul>
+          </section>
+          <section class="footer">
+
+            <h4 class="remaining-tasks">Your remaining todos : <span class="remaining-task-count">0</span> </h4>
+<p class="quote">"Doing what you love is the cornerstone of having abundance in your life. - Wayne Dyer"</p>
+          </section>
+        </section>
+      </section>
+    </div>
+  </body>
+</html>
