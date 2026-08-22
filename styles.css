@@ -139,11 +139,20 @@ body {
 }
 
 .task button {
-  background-color: var(--bg-main);
+  /* background-color: var(--bg-main); */
+  background-color: transparent;
   border: none;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   color: var(--text-main);
   cursor: pointer;
+}
+
+.btn-container {
+  width: 15%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* gap: 10px; */
 }
 
 input[type="checkbox"] {
