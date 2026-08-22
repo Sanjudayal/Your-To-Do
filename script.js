@@ -84,6 +84,7 @@ const rendarTasks = function () {
 
     const editBtn = document.createElement("button");
     editBtn.className = "edit-btn";
+    editBtn.title = "Edit Task";
     editBtn.innerHTML = `<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 20h9"></path>
   <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
@@ -91,6 +92,7 @@ const rendarTasks = function () {
 
     const deleteBtn = document.createElement("button");
     deleteBtn.classList.add = "delete-btn";
+    deleteBtn.title = "Delete Task";
     deleteBtn.innerHTML = `<svg xmlns="http://w3.org" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 6h18"></path>
   <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
@@ -106,6 +108,7 @@ const rendarTasks = function () {
         textPara.classList.remove("task-completed");
       }
       saveTasksStorage();
+      rendarTasks();
       remainingTaskCountFunc();
     };
 
@@ -122,9 +125,11 @@ const rendarTasks = function () {
     leftsection.appendChild(checkBoxInput);
     leftsection.appendChild(textPara);
     newTask.appendChild(btnContainer);
-    btnContainer.appendChild(editBtn);
+    
     btnContainer.appendChild(deleteBtn);
-
+if (!task.completed) {
+      btnContainer.appendChild(editBtn);
+    }
     checkBoxInput.addEventListener("change", checkboxCheckedFunc);
     deleteBtn.addEventListener("click", deleteTaskFunc);
 

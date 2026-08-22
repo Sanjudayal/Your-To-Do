@@ -142,7 +142,7 @@ body {
   /* background-color: var(--bg-main); */
   background-color: transparent;
   border: none;
-  font-size: 1.6rem;
+  font-size: 1rem;
   color: var(--text-main);
   cursor: pointer;
 }
@@ -150,9 +150,13 @@ body {
 .btn-container {
   width: 15%;
   display: flex;
+  flex-direction: row-reverse;
   justify-content: space-between;
   align-items: center;
-  /* gap: 10px; */
+}
+
+.edit-btn {
+  align-self: center;
 }
 
 input[type="checkbox"] {
