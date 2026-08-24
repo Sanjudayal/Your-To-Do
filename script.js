@@ -82,12 +82,12 @@ const rendarTasks = function () {
     const btnContainer = document.createElement("div");
     btnContainer.className = "btn-container";
 
-    const editBtn = document.createElement("button");
+    let editBtn = document.createElement("button");
     editBtn.className = "edit-btn";
     editBtn.title = "Edit Task";
     editBtn.innerHTML = `<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M12 20h9"></path>
-  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+  <path d="M12 20h9" />
+  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
 </svg>`;
 
     const deleteBtn = document.createElement("button");
@@ -112,6 +112,47 @@ const rendarTasks = function () {
       remainingTaskCountFunc();
     };
 
+    // ==============================
+    // edit task function
+    // ==============================
+
+    const editTaskFun = function () {
+      editBtn.innerHTML = `<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="20 6 9 17 4 12" />
+</svg>`;
+
+      const editInput = document.createElement("input");
+      editInput.type = "text";
+      editInput.name = "task";
+      editInput.value = task.text;
+      textPara.replaceWith(editInput);
+      editInput.focus();
+      editInput.className = "edit-input";
+
+      const saveEditFunc = function () {
+        const updatedText = editInput.value.trim();
+        if (updatedText === "") {
+          alert("Task cannot be empty");
+          return;
+        }
+
+        task.text = updatedText;
+        editBtn.innerHTML = `<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 20h9" />
+  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+</svg>`;
+        saveTasksStorage();
+        rendarTasks();
+        editBtn.addEventListener("click", editTaskFun);
+      };
+      editBtn.removeEventListener("click", editTaskFun);
+      editBtn.addEventListener("click", saveEditFunc);
+    };
+
+    editBtn.addEventListener("click", editTaskFun);
+
+    // ************* saved task function ********************
+
     const deleteTaskFunc = function () {
       // newTask.remove();
       tasks = tasks.filter((t) => t.id !== task.id);
@@ -125,9 +166,9 @@ const rendarTasks = function () {
     leftsection.appendChild(checkBoxInput);
     leftsection.appendChild(textPara);
     newTask.appendChild(btnContainer);
-    
+
     btnContainer.appendChild(deleteBtn);
-if (!task.completed) {
+    if (!task.completed) {
       btnContainer.appendChild(editBtn);
     }
     checkBoxInput.addEventListener("change", checkboxCheckedFunc);
