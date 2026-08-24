@@ -99,7 +99,7 @@ body {
   border: none;
   outline: none;
   background: transparent;
-  color: white;
+  color: var(--text-main);
   padding: 0 16px;
 }
 
