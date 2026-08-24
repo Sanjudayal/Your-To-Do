@@ -69,7 +69,7 @@ const rendarTasks = function () {
 
     const checkBoxInput = document.createElement("input");
     checkBoxInput.type = "checkbox";
-    checkBoxInput.classList.add = "task-checkbox";
+    checkBoxInput.classList.add("task-checkbox");
     checkBoxInput.checked = task.completed;
 
     const textPara = document.createElement("p");
@@ -80,20 +80,20 @@ const rendarTasks = function () {
     }
 
     const btnContainer = document.createElement("div");
-    btnContainer.className = "btn-container";
+    btnContainer.classList.add("btn-container");
 
     let editBtn = document.createElement("button");
-    editBtn.className = "edit-btn";
+    editBtn.classList.add("edit-btn");
     editBtn.title = "Edit Task";
-    editBtn.innerHTML = `<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    editBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 20h9" />
   <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
 </svg>`;
 
     const deleteBtn = document.createElement("button");
-    deleteBtn.classList.add = "delete-btn";
+    deleteBtn.classList.add("delete-btn");
     deleteBtn.title = "Delete Task";
-    deleteBtn.innerHTML = `<svg xmlns="http://w3.org" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 6h18"></path>
   <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
   <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
@@ -117,7 +117,7 @@ const rendarTasks = function () {
     // ==============================
 
     const editTaskFun = function () {
-      editBtn.innerHTML = `<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      editBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <polyline points="20 6 9 17 4 12" />
 </svg>`;
 
@@ -127,7 +127,9 @@ const rendarTasks = function () {
       editInput.value = task.text;
       textPara.replaceWith(editInput);
       editInput.focus();
-      editInput.className = "edit-input";
+      editInput.select();
+      editInput.classList.add("edit-input");
+      checkBoxInput.disabled = true;
 
       const saveEditFunc = function () {
         const updatedText = editInput.value.trim();
@@ -143,7 +145,6 @@ const rendarTasks = function () {
 </svg>`;
         saveTasksStorage();
         rendarTasks();
-        editBtn.addEventListener("click", editTaskFun);
       };
       editBtn.removeEventListener("click", editTaskFun);
       editBtn.addEventListener("click", saveEditFunc);
